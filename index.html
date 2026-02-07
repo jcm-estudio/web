@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JCM Construcciones | Tecnología y Transparencia en tu Obra</title>
+    <meta name="description"
+        content="JCM Construcciones. Construcción tradicional, Steel Framing y remodelaciones con presupuestos transparentes y seguimiento digital en Quilmes y Zona Sur.">
+
+    <!-- Favicon (Se actualiza automáticamente con el logo) -->
+    <link rel="icon" id="dynamic-favicon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏗️</text></svg>">
+
+    <!-- Tailwind CSS desde CDN para estilos rápidos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fuente Inter de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Configuración de colores personalizados de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0a0a0a',      // Negro principal
+                            dark: '#1a1a1a',       // Gris muy oscuro (para tarjetas)
+                            gray: '#2a2a2a',       // Gris medio
+                            accent: '#fb923c',     // Naranja (Color de acento)
+                            accentHover: '#f97316', // Naranja más oscuro para hover
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados adicionales */
+        .hero-bg {
+            /* Imagen de fondo con superposición oscura para que se lea el texto */
+            background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1600607686527-6fb886090705?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Filtro para convertir negro a Naranja (#fb923c - orange-400) */
+        .filter-orange {
+            filter: invert(69%) sepia(39%) saturate(4649%) hue-rotate(336deg) brightness(100%) contrast(98%);
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased text-gray-800 bg-white">
+
+    <!-- HEADER (Encabezado) -->
+    <header class="fixed w-full z-50 bg-brand-black/95 backdrop-blur-sm transition-all duration-300 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="flex items-center gap-3 group">
+                        <!-- ZONA DEL LOGO (Se llena automáticamente con el script de abajo) -->
+                        <div id="logo-container"
+                            class="h-12 w-12 relative flex items-center justify-center brightness-0 invert transition-colors duration-300">
+                            <!-- EL CÓDIGO SVG/IMAGEN SE INYECTARÁ AQUÍ AUTOMÁTICAMENTE -->
+                        </div>
+
+                        <!-- Contenedor de Texto Vertical -->
+                        <div class="flex flex-col justify-center">
+                            <span class="text-white text-xl font-bold tracking-tight leading-none">JCM <span
+                                    class="font-light text-gray-300">Construcciones</span></span>
+                            <span class="text-brand-accent text-xs font-semibold tracking-wide mt-0.5 uppercase">Pensar.
+                                Construir. Habitar.</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Menú de Escritorio -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#servicios"
+                        class="text-gray-300 hover:text-brand-accent transition-colors px-3 py-2 text-sm font-medium">Servicios</a>
+                    <a href="#diferenciales"
+                        class="text-gray-300 hover:text-brand-accent transition-colors px-3 py-2 text-sm font-medium">¿Por
+                        qué JCM?</a>
+                    <a href="#projects"
+                        class="text-gray-300 hover:text-brand-accent transition-colors px-3 py-2 text-sm font-medium">Proyectos</a>
+                    <a href="#contacto"
+                        class="text-gray-300 hover:text-brand-accent transition-colors px-3 py-2 text-sm font-medium">Contacto</a>
+                </nav>
+
+                <!-- Botón de Acción (Llamada a la Acción) -->
+                <div class="hidden md:flex">
+                    <a href="https://wa.me/5491169279005" target="_blank"
+                        class="bg-brand-accent hover:bg-brand-accentHover text-brand-black font-bold py-2.5 px-6 rounded-sm transition-all duration-300 transform hover:-translate-y-0.5 shadow-lg shadow-brand-accent/20">
+                        Solicitar Presupuesto
+                    </a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <div class="-mr-2 flex items-center md:hidden">
+                    <button type="button"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none"
+                        aria-controls="mobile-menu" aria-expanded="false"
+                        onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                        <span class="sr-only">Abrir menú</span>
+                        <!-- Icono hamburguesa -->
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div class="hidden md:hidden bg-brand-black border-t border-gray-800" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#servicios"
+                    class="text-gray-300 hover:text-brand-accent block px-3 py-2 rounded-md text-base font-medium">Servicios</a>
+                <a href="#diferenciales"
+                    class="text-gray-300 hover:text-brand-accent block px-3 py-2 rounded-md text-base font-medium">¿Por
+                    qué JCM?</a>
+                <a href="#projects"
+                    class="text-gray-300 hover:text-brand-accent block px-3 py-2 rounded-md text-base font-medium">Proyectos</a>
+                <a href="https://wa.me/5491169279005"
+                    class="bg-brand-accent text-brand-black block px-3 py-3 rounded-md text-base font-bold text-center mt-4">
+                    Solicitar Presupuesto
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECCIÓN HERO (Portada Principal) -->
+    <div class="relative h-screen flex items-center justify-center hero-bg">
+        <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-5xl">
+            <h1
+                class="text-4xl sm:text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight leading-tight animate-fade-in-up">
+                Materializamos <span class="text-brand-accent">tus ideas</span>
+            </h1>
+            <p class="mt-4 text-xl sm:text-2xl text-gray-200 mb-10 font-light max-w-4xl mx-auto leading-relaxed">
+                Construcción tradicional y remodelaciones con una diferencia: <br class="hidden md:block">
+                <span class="text-white font-semibold">Presupuestos transparentes y tecnología aplicada a tu
+                    obra.</span>
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://wa.me/5491169279005"
+                    class="bg-brand-accent hover:bg-brand-accentHover text-brand-black font-bold py-4 px-8 rounded-sm text-lg transition-all duration-300 transform hover:scale-105 shadow-xl shadow-brand-accent/30 flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                    </svg>
+                    Solicitar Presupuesto
+                </a>
+                <a href="presupuesto.html"
+                    class="bg-transparent border-2 border-white/80 text-white hover:bg-white hover:text-brand-black font-bold py-4 px-8 rounded-sm text-lg transition-all duration-300 flex items-center justify-center gap-2 backdrop-blur-sm">
+                    <span>🧮</span> Calcular Costo de Obra
+                </a>
+            </div>
+        </div>
+        <!-- Indicador de Scroll -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-white opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3">
+                </path>
+            </svg>
+        </div>
+    </div>
+
+    <!-- SECCIÓN DIFERENCIALES (¿Por qué JCM?) -->
+    <section id="diferenciales" class="py-24 bg-brand-gray text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">La Nueva Era de la Construcción</h2>
+                <div class="w-24 h-1 bg-brand-accent mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Diferencial 1 -->
+                <div
+                    class="bg-brand-dark p-8 rounded-sm border border-gray-800 hover:border-brand-accent/50 transition-colors duration-300">
+                    <div class="text-4xl mb-6">💎</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Transparencia Total</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        A diferencia de otros, desglosamos 100% Materiales y Mano de Obra. Sabés exactamente qué pagás,
+                        sin sobreprecios ocultos.
+                    </p>
+                </div>
+
+                <!-- Diferencial 2 -->
+                <div
+                    class="bg-brand-dark p-8 rounded-sm border border-gray-800 hover:border-brand-accent/50 transition-colors duration-300">
+                    <div class="text-4xl mb-6">⏱️</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Plazos por Contrato</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Fecha de inicio y fin garantizada bajo firma. Sin vueltas ni excusas. Tu tiempo vale y lo
+                        respetamos.
+                    </p>
+                </div>
+
+                <!-- Diferencial 3 -->
+                <div
+                    class="bg-brand-dark p-8 rounded-sm border border-gray-800 hover:border-brand-accent/50 transition-colors duration-300">
+                    <div class="text-4xl mb-6">📱</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Seguimiento Digital</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Tecnología en tu obra. Recibí tu presupuesto detallado en PDF profesional al instante y reportes
+                        de avance claros.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE SERVICIOS (Estilo Oscuro Actualizado) -->
+    <section id="servicios" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-black mb-4">Nuestros Servicios</h2>
+                <div class="w-24 h-1 bg-brand-accent mx-auto"></div>
+                <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">Ejecución profesional con estándares modernos.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Servicio 1 -->
+                <div
+                    class="group bg-brand-dark p-8 rounded-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+                    <div
+                        class="w-14 h-14 bg-gray-800 rounded-sm flex items-center justify-center mb-6 group-hover:bg-brand-accent transition-colors duration-300">
+                        <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Obra Gris y Llave en Mano</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Solución integral. Nos ocupamos de todo, desde los
+                        cimientos hasta la entrega de llaves.</p>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div
+                    class="group bg-brand-dark p-8 rounded-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+                    <div
+                        class="w-14 h-14 bg-gray-800 rounded-sm flex items-center justify-center mb-6 group-hover:bg-brand-accent transition-colors duration-300">
+                        <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Steel Framing</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Construcción en seco eficiente, rápida y con
+                        excelente aislación térmica y acústica.</p>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div
+                    class="group bg-brand-dark p-8 rounded-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+                    <div
+                        class="w-14 h-14 bg-gray-800 rounded-sm flex items-center justify-center mb-6 group-hover:bg-brand-accent transition-colors duration-300">
+                        <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Instalaciones Certificadas</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Gas, Agua y Electricidad. Seguridad garantizada por
+                        profesionales matriculados.</p>
+                </div>
+
+                <!-- Servicio 4 -->
+                <div
+                    class="group bg-brand-dark p-8 rounded-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+                    <div
+                        class="w-14 h-14 bg-gray-800 rounded-sm flex items-center justify-center mb-6 group-hover:bg-brand-accent transition-colors duration-300">
+                        <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Dirección de Obra</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Supervisión técnica rigurosa. Tu obra avanza según
+                        lo planeado y bajo normativa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE PROYECTOS -->
+    <section id="projects" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-brand-black">Proyectos Recientes</h2>
+                    <div class="w-24 h-1 bg-brand-accent mt-4"></div>
+                </div>
+                <a href="#"
+                    class="hidden md:block text-brand-black hover:text-brand-accent font-semibold flex items-center mt-4 md:mt-0">
+                    Ver portfolio completo
+                    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Proyecto 1 -->
+                <div class="group relative overflow-hidden rounded-sm cursor-pointer h-72">
+                    <div class="absolute inset-0 bg-gray-300 animate-pulse">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            alt="Casa en Bernal">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <div class="text-center p-4">
+                            <h3
+                                class="text-white text-xl font-bold translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                Casa en Bernal</h3>
+                            <p
+                                class="text-brand-accent text-sm mt-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">
+                                Obra Llave en Mano</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 2 -->
+                <div class="group relative overflow-hidden rounded-sm cursor-pointer h-72">
+                    <div class="absolute inset-0 bg-gray-300 animate-pulse">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            alt="Refacción en Quilmes">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <div class="text-center p-4">
+                            <h3
+                                class="text-white text-xl font-bold translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                Refacción en Quilmes</h3>
+                            <p
+                                class="text-brand-accent text-sm mt-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">
+                                Steel Framing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 3 -->
+                <div class="group relative overflow-hidden rounded-sm cursor-pointer h-72">
+                    <div class="absolute inset-0 bg-gray-300 animate-pulse">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            alt="Duplex Solano">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <div class="text-center p-4">
+                            <h3
+                                class="text-white text-xl font-bold translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                Duplex Solano</h3>
+                            <p
+                                class="text-brand-accent text-sm mt-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">
+                                Proyecto de Inversión</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center md:hidden">
+                <a href="#" class="text-brand-black hover:text-brand-accent font-semibold inline-flex items-center">
+                    Ver portfolio completo
+                    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (Pie de Página) -->
+    <footer id="contacto" class="bg-brand-black text-white pt-16 pb-8 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <!-- Columna 1: Marca -->
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <!-- Contenedor del Logo (Pie de Página) -->
+                        <div id="footer-logo-container"
+                            class="h-8 w-8 relative flex items-center justify-center filter-orange transition-colors duration-300">
+                            <!-- SE LLENA CON JS -->
+                        </div>
+                        <span class="text-2xl font-bold">JCM <span
+                                class="font-light text-gray-400">Construcciones</span></span>
+                    </div>
+                    <p class="text-gray-400 text-sm italic mb-6">"Pensar. Construir. Habitar."</p>
+                    <div class="flex space-x-4">
+                        <!-- Redes Sociales -->
+                        <a href="#" class="text-gray-400 hover:text-brand-accent transition-colors"><span
+                                class="sr-only">Instagram</span><svg class="h-6 w-6" fill="currentColor"
+                                viewBox="0 0 24 24">
+                                <path fill-rule="evenodd"
+                                    d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772 4.902 4.902 0 011.772-1.153c.636-.247 1.363-.416 2.427-.465C9.673 2.013 10.03 2 12.458 2h.168zm-1.87 0c-2.527 0-2.846.012-3.843.057-.997.045-1.677.204-2.268.435-.61.236-1.126.55-1.64 1.064-.514.514-.829 1.03-1.065 1.64-.23.59-.39 1.27-.434 2.268-.044.997-.057 1.316-.057 3.843 0 2.528.013 2.846.058 3.843.045.997.204 1.677.435 2.268.235.61.55 1.126 1.064 1.64.514.514 1.03.829 1.64 1.065.59.23 1.27.39 2.268.434.997.044 1.316.057 3.843.057 2.528 0 2.846-.013 3.843-.058.997-.045 1.677-.204 2.268-.435.61-.236 1.126-.55 1.64-1.064.514-.514.829-1.03 1.065-1.64.23-.59.39-1.27.434-2.268.044-.997.057-1.316.057-3.843-.057h-.287zM12 5.833a6.167 6.167 0 100 12.334 6.167 6.167 0 000-12.334zm0 10.457a4.29 4.29 0 110-8.58 4.29 4.29 0 010 8.58zm5.952-10.704a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"
+                                    clip-rule="evenodd" />
+                            </svg></a>
+                        <a href="#" class="text-gray-400 hover:text-brand-accent transition-colors"><span
+                                class="sr-only">Facebook</span><svg class="h-6 w-6" fill="currentColor"
+                                viewBox="0 0 24 24">
+                                <path fill-rule="evenodd"
+                                    d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
+                                    clip-rule="evenodd" />
+                            </svg></a>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Contacto -->
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-6 uppercase tracking-wider">Contacto</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <svg class="h-6 w-6 text-brand-accent mr-3 mt-0.5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            <span class="text-gray-400">Calle 836 Nº 2052,<br>Quilmes, San Fco. Solano.</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="h-6 w-6 text-brand-accent mr-3" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                            </svg>
+                            <a href="https://wa.me/5491169279005"
+                                class="text-gray-400 hover:text-brand-accent transition-colors">+54 9 11 6927-9005</a>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="h-6 w-6 text-brand-accent mr-3" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            <a href="mailto:jcm.estudioarg@gmail.com"
+                                class="text-gray-400 hover:text-brand-accent transition-colors">jcm.estudioarg@gmail.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Enlaces -->
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-6 uppercase tracking-wider">Enlaces Rápidos</h3>
+                    <ul class="space-y-4">
+                        <li><a href="#servicios"
+                                class="text-gray-400 hover:text-brand-accent transition-colors">Nuestros Servicios</a>
+                        </li>
+                        <li><a href="#projects"
+                                class="text-gray-400 hover:text-brand-accent transition-colors">Proyectos Realizados</a>
+                        </li>
+                        <li><a href="#diferenciales"
+                                class="text-gray-400 hover:text-brand-accent transition-colors">¿Por qué JCM?</a></li>
+                        <li><a href="#contacto"
+                                class="text-gray-400 hover:text-brand-accent transition-colors">Contacto</a></li>
+                        <li class="pt-4">
+                            <a href="https://wa.me/5491169279005" target="_blank"
+                                class="inline-block bg-brand-accent hover:bg-brand-accentHover text-brand-black font-bold py-2 px-6 rounded-sm transition-colors text-sm">
+                                Pedir Presupuesto
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 mt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm text-center md:text-left mb-4 md:mb-0">
+                    &copy; 2024 JCM Construcciones. Todos los derechos reservados.
+                </p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-500 hover:text-white text-sm">Privacidad</a>
+                    <a href="#" class="text-gray-500 hover:text-white text-sm">Términos</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // =================================================================
+        //  👇👇👇 PEGAR AQUÍ ABAJO EL CÓDIGO SVG (BORRAR LAS COMILLAS) 👇👇👇
+        // =================================================================
+        const logoSVG = `data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4NCjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIgImh0dHA6Ly93d3cudzMub3JnL0dyYXBoaWNzL1NWRy8xLjEvRFREL3N2ZzExLmR0ZCI+DQo8IS0tIENyZWF0b3I6IENvcmVsRFJBVyAoVmVyc2nDs24gT0VNKSAtLT4NCjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWw6c3BhY2U9InByZXNlcnZlIiB3aWR0aD0iNTUuNTQ0OG1tIiBoZWlnaHQ9IjYwLjUxNzRtbSIgdmVyc2lvbj0iMS4xIiBzdHlsZT0ic2hhcGUtcmVuZGVyaW5nOmdlb21ldHJpY1ByZWNpc2lvbjsgdGV4dC1yZW5kZXJpbmc6Z2VvbWV0cmljUHJlY2lzaW9uOyBpbWFnZS1yZW5kZXJpbmc6b3B0aW1pemVRdWFsaXR5OyBmaWxsLXJ1bGU6ZXZlbm9kZDsgY2xpcC1ydWxlOmV2ZW5vZGQiDQp2aWV3Qm94PSIwIDAgNTU1NC40OCA2MDUxLjc0Ig0KIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIg0KIHhtbG5zOnhvZG09Imh0dHA6Ly93d3cuY29yZWwuY29tL2NvcmVsZHJhdy9vZG0vMjAwMyI+DQogPGRlZnM+DQogIDxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+DQogICA8IVtDREFUQVsNCiAgICAuZmlsMCB7ZmlsbDojNDE0MTQxfQ0KICAgIC5maWwxIHtmaWxsOiM1QzVDNUN9DQogICBdXT4NCiAgPC9zdHlsZT4NCiA8L2RlZnM+DQogPGcgaWQ9IkNhcGFfeDAwMjBfMSI+DQogIDxtZXRhZGF0YSBpZD0iQ29yZWxDb3JwSURfMENvcmVsLUxheWVyIi8+DQogIDxnIGlkPSJfMjgzODk4NTk4MDk2MCI+DQogICA8cGF0aCBjbGFzcz0iZmlsMCIgZD0iTTMwLjg3IDYwNTEuNzRsMzEwOC4yMyAwIDAgLTYwNTEuNzUgLTMxMDguMjMgMTcwOC40OCAtMzAuODggMzAuODcgMzAuODggNDMxMi40em0xMDk5IC0zMTEuOGwwIC0zMDM1IC04NzMuMDEgNTA0LjA0IDIuOTEgLTI2Mi40NCA4NjguMDIgLTUwMS4xNiAxNjk0LjE1IDk3OC4xMiAxLjA1IDIzMTYuNDQgLTE2OTMuMTIgMHoiLz4NCiAgIDxwYXRoIGNsYXNzPSJmaWwxIiBkPSJNNTUzMy40NCA2MDUxLjc0bC0yMTE4LjAxIDAgMCAtNDEyMy44IDIxMTguMDEgMTE2NC4yIDIxLjA0IDIxLjAzIC0yMS4wNCAyOTM4LjU3em0tNzQ4Ljg4IC0yMTIuNDdsMCAtMjA2OC4xMSA1OTQuODggMzQzLjQ2IC0xLjk4IC0xNzguODMgLTU5MS40OSAtMzQxLjUgLTExNTQuNDMgNjY2LjUxIC0wLjcxIDE1NzguNDcgMTE1My43MyAweiIvPg0KICA8L2c+DQogPC9nPg0KPC9zdmc+DQo=`;
+        // =================================================================
+
+        // Lógica para inyectar el logo automáticamente
+        document.addEventListener('DOMContentLoaded', () => {
+            const logoContainer = document.getElementById('logo-container');
+            const footerLogoContainer = document.getElementById('footer-logo-container');
+            const faviconLink = document.getElementById('dynamic-favicon');
+
+            // Si la variable está vacía o tiene el texto de instrucción por defecto
+            if (!logoSVG || logoSVG.includes('PEGAR_AQUI')) {
+                // Icono por defecto (Encabezado y Pie de Página)
+                const fallbackIcon = `
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-full h-full text-current">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z" />
+                    </svg>
+                `;
+                logoContainer.innerHTML = fallbackIcon;
+                if (footerLogoContainer) footerLogoContainer.innerHTML = fallbackIcon;
+                return;
+            }
+
+            const cleanLogo = logoSVG.trim();
+
+            // Actualizar Favicon si existe (FORZAR COLOR NARANJA)
+            if (faviconLink && cleanLogo) {
+                try {
+                    let svgContent = '';
+                    let isBase64 = cleanLogo.startsWith('data:image/svg+xml;base64,');
+
+                    // 1. OBTENER EL SVG COMO TEXTO PLANO
+                    if (isBase64) {
+                        try {
+                            // Decodificar Base64 a texto
+                            const base64Content = cleanLogo.split(',')[1];
+                            svgContent = atob(base64Content);
+                        } catch (err) {
+                            console.error('Error al decodificar Base64:', err);
+                            svgContent = null;
+                        }
+                    } else if (cleanLogo.startsWith('<svg')) {
+                        // Ya es texto SVG
+                        svgContent = cleanLogo;
+                    }
+
+                    // 2. MODIFICAR COLOR A NARANJA (ESTRATEGIA AGRESIVA)
+                    if (svgContent) {
+                        let coloredSVG = svgContent;
+
+                        // INYECCIÓN DE ESTILOS FORZADOS (!important)
+                        // Esto sobreescribe cualquier clase (.fil0, .st0, etc) que tenga el SVG original
+                        const styleInjection = `<style>path, rect, circle, polygon, line, polyline, ellipse, .fil0, .fil1 { fill: #fb923c !important; stroke: #fb923c !important; }</style>`;
+
+                        // Insertar estilo antes del cierre de la etiqueta SVG
+                        if (coloredSVG.includes('</svg>')) {
+                            // Reemplazamos el cierre por estilo + cierre
+                            coloredSVG = coloredSVG.replace('</svg>', styleInjection + '</svg>');
+                        } else {
+                            // Si por alguna razón no tiene cierre normal (raro), agregarlo al final
+                            coloredSVG = coloredSVG + styleInjection;
+                        }
+
+                        // 3. RE-CODIFICAR A BASE64 PARA EL FAVICON
+                        try {
+                            const newBase64 = btoa(coloredSVG);
+                            faviconLink.href = `data:image/svg+xml;base64,${newBase64}`;
+                        } catch (err) {
+                            // Si falla btoa (ej. caracteres unicode), usar encodeURIComponent
+                            faviconLink.href = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(coloredSVG);
+                        }
+                    } else {
+                        // Fallback: Si no es SVG válido o es otra cosa, usar original
+                        faviconLink.href = cleanLogo;
+                    }
+                } catch (e) {
+                    console.error('Error general en favicon:', e);
+                    faviconLink.href = cleanLogo;
+                }
+            }
+
+            // Lógica inteligente: ¿Es código SVG o es una Imagen/Base64?
+            if (cleanLogo.startsWith('<svg')) {
+                // CASO 1: Es código SVG puro
+                logoContainer.innerHTML = cleanLogo;
+                if (footerLogoContainer) footerLogoContainer.innerHTML = cleanLogo;
+            } else {
+                // CASO 2: Es una URL o Base64 (data:image...)
+                // Lo inyectamos como imagen
+                const imgTag = `<img src="${cleanLogo}" alt="Logo JCM" class="h-full w-full object-contain" />`;
+                logoContainer.innerHTML = imgTag;
+                if (footerLogoContainer) footerLogoContainer.innerHTML = imgTag;
+            }
+        });
+    </script>
+</body>
+
+</html>
